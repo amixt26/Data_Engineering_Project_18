@@ -1,0 +1,23 @@
+services:
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    restart: always
+    network_mode: host
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - hadoop_datanode:/hadoop/dfs/data
+
+  nodemanager:
+    image: bde2020/hadoop-nodemanager:2.0.0-hadoop3.2.1-java8
+    container_name: nodemanager
+    restart: always
+    network_mode: host
+    env_file:
+      - ./hadoop.env
+    depends_on:
+      - datanode
+
+volumes:
+  hadoop_datanode:
