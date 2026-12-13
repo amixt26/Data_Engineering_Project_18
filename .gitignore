@@ -11,3 +11,4 @@ data/media/*
 !data/media/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+.DS_Store
