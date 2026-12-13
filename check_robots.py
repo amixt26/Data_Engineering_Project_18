@@ -1,4 +1,6 @@
 import sys
+import ssl
+import certifi
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
