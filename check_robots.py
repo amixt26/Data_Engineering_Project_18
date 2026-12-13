@@ -1,4 +1,5 @@
 import sys
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
@@ -28,8 +29,15 @@ def inspect_robots(target_url, test_urls=None, user_agent=DEFAULT_UA):
         print(raw_text.strip() if raw_text.strip() else "(Empty robots.txt)")
         print("----------------------\n")
         rp.parse(raw_text.splitlines())
-    except Exception as exc:
-        print(f"[WARN] Could not fetch {robots_url}: {exc}")
+    except HTTPError as exc:
+        if exc.code == 404:
+            print(f"[INFO] No robots.txt found (404) at {robots_url}; defaulting to ALLOWED.\n")
+            rp.allow_all = True
+        else:
+            print(f"[WARN] HTTP {exc.code} fetching {robots_url}: {exc.reason}")
+            return
+    except URLError as exc:
+        print(f"[WARN] Could not reach {robots_url}: {exc.reason}")
         return
 
     for url in [target_url] + list(test_urls or []):
