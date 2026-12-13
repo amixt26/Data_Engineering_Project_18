@@ -1,10 +1,31 @@
+#!/usr/bin/env python3
 import sys
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 
-DEFAULT_UA = "DataEngineeringBot/1.0"
+DEFAULT_UA = "DataEngineeringBot/1.0 (+student-hadoop-project)"
+
+
+def probe_content_type(url: str, user_agent: str) -> str:
+    """Fetch headers (or small range) to see if response is JSON/CSV/media vs HTML."""
+    for method in ("HEAD", "GET"):
+        headers = {"User-Agent": user_agent, "Accept": "application/json, text/csv, */*;q=0.1"}
+        if method == "GET":
+            headers["Range"] = "bytes=0-64"
+        try:
+            req = Request(url, headers=headers, method=method)
+            with urlopen(req, timeout=10) as resp:
+                ctype = resp.headers.get("Content-Type", "unknown").split(";")[0].strip().lower()
+                return f"{resp.status} | {ctype}"
+        except HTTPError as exc:
+            if method == "HEAD" and exc.code in (405, 501):
+                continue
+            return f"HTTP {exc.code} ({exc.reason})"
+        except URLError as exc:
+            return f"Network error ({exc.reason})"
+    return "unknown"
 
 
 def inspect_robots(target_url, test_urls=None, user_agent=DEFAULT_UA):
@@ -13,7 +34,8 @@ def inspect_robots(target_url, test_urls=None, user_agent=DEFAULT_UA):
         print(f"[ERROR] Invalid URL: {target_url}")
         return
 
-    robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
+    base_origin = f"{parsed.scheme}://{parsed.netloc}"
+    robots_url = f"{base_origin}/robots.txt"
     print(f"Base URL   : {target_url}")
     print(f"Robots URL : {robots_url}")
     print(f"User-Agent : {user_agent}\n")
@@ -40,14 +62,16 @@ def inspect_robots(target_url, test_urls=None, user_agent=DEFAULT_UA):
         print(f"[WARN] Could not reach {robots_url}: {exc.reason}")
         return
 
-    for url in [target_url] + list(test_urls or []):
+    urls_to_check = [target_url] + [urljoin(base_origin, u) for u in (test_urls or [])]
+    for url in urls_to_check:
         allowed = rp.can_fetch(user_agent, url)
         status = "ALLOWED" if allowed else "DISALLOWED"
-        print(f"[{status}] {url}")
+        info = probe_content_type(url, user_agent)
+        print(f"[{status}] {url}  -->  {info}")
 
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python3 check_robots.py <url> [extra_url ...]")
+        print("Usage: python3 check_robots.py <url> [extra_url_or_path ...]")
         sys.exit(1)
     inspect_robots(sys.argv[1], sys.argv[2:])
