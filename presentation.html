@@ -338,23 +338,10 @@
           <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Forest biodiversity habitat" />
         </div>
         <div class="panel">
-          <h3>Case Study</h3>
-          <p>This project tracks wildlife and environmental signals across four public sources—<code>app.birdweather.com</code>, <code>www.protectedplanet.net</code>, <code>earthpane.com</code>, and <code>commons.wikimedia.org</code>—to help conservation teams, field crews, and researchers make practical decisions without wasting time or budget.</p>
-          <p style="margin-bottom:6px;"><strong>Problem:</strong></p>
-          <ul style="margin:0 0 12px 18px; padding:0; line-height:1.5;">
-            <li>Wasting review and field hours on low-confidence alerts or missing/unclear timestamps</li>
-            <li>Missing local wildlife activity or hardware faults when sensor stations go silent or lack coordinates</li>
-            <li>Overlooking imbalances across marine/land habitats, countries, or biogeographic regions</li>
-            <li>Hitting licensing risks or slow searches when media files lack license info or species tags</li>
-            <li>Wasting storage space, crawl effort, and compute on quiet routes or duplicate records</li>
-          </ul>
-          <p style="margin-bottom:6px;"><strong>Recommendation:</strong></p>
-          <ul style="margin:0 0 0 18px; padding:0; line-height:1.5;">
-            <li>Focus field and review effort on high-confidence (&ge; 0.80), properly timed, and species-tagged detections</li>
-            <li>Check silent stations, fill location or coordinate gaps, and keep habitat and regional coverage balanced</li>
-            <li>Verify media licenses before reuse, monitor storage growth by media type, and prioritize active routes</li>
-            <li>Keep SHA-256 duplicate checks, 3x-replicated HDFS lineage, <code>robots.txt</code> compliance, and quality checks active before sharing results</li>
-          </ul>
+          <h3>Why This Use Case, What Problems It Solves &amp; How We Resolve Them</h3>
+          <p>Conservation teams, field staff, and researchers pull data from external portals—bird sound sensors (<code>app.birdweather.com</code>), protected areas (<code>www.protectedplanet.net</code>), earth routes (<code>earthpane.com</code>), and wildlife media (<code>commons.wikimedia.org</code>)—while working with tight budgets, limited manpower, and remote hardware.</p>
+          <p><strong>Problems We Address (Problems 1–14):</strong> Teams can lose field hours reviewing low-confidence detections or working around missing/unreliable timestamps (P1–P2), miss local shifts or sensor issues when stations go quiet or lack location tags (P3–P4), lose habitat or regional balance across marine/land sites and countries/realms (P5–P7), hit legal or search slowdowns from unlicensed or untagged media (P8–P9), overspend on heavy media storage or crawling quiet routes (P10–P11), and suffer from duplicate loads, weak HDFS/<code>robots.txt</code> lineage, or unverified quality checks (P12–P14).</p>
+          <p style="margin-bottom:0;"><strong>Resolution &amp; Recommendation:</strong> Focus field review hours on high-confidence (&ge; 0.80), properly timed, and species-tagged records; check or upgrade sensors and coverage where silent nodes, location gaps, or site imbalances appear; enforce license/size visibility and route focus; and keep SHA-256 deduplication, 3x-replicated HDFS lineage, and SLA checks active before sharing results.</p>
         </div>
       </div>
     </div>
