@@ -1,0 +1,5 @@
+source_domain,primary_table,ingestion_mode,data_quality_tier,notes,updated_at,audit_limitation
+app.birdweather.com,species_detections,stations_and_detections,needs_cleaning,Contains .css asset names and null telemetry fields,2026-12-14 01:50:23,100.0% (400/400) detections attach to portal node; 0/19 sensor nodes linked yet
+commons.wikimedia.org,media_assets,category,medium,Audio/image assets present; license/size need enrichment,2026-12-14 01:50:23,7/24 (29.2%) runs had 0 records; category pages vary in media count
+earthpane.com,web_page_routes,routes,medium,87 canonical routes; media ref counters currently 0,2026-12-14 01:50:23,0.0% (0/400) routes have img/audio/video/XHR counters captured in current pass
+www.protectedplanet.net,protected_areas,sites,needs_cleaning,Facet labels present; realm and coordinates currently null,2026-12-14 01:50:23,96.8% (387/400) mappable; low realm/country cardinality (2-3 distinct values)

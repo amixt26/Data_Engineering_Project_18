@@ -1,0 +1,5 @@
+entity_table,source_domain,total_collected_across_runs,unique_rows_in_mysql,pct_unique_vs_collected
+media_assets,commons.wikimedia.org,1855,1805,97.3
+web_page_routes,earthpane.com,2987,1847,61.8
+species_detections,app.birdweather.com,4892,1805,36.9
+protected_areas,www.protectedplanet.net,2958,1805,61.0
