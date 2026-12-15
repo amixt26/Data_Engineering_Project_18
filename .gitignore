@@ -12,8 +12,6 @@ data/media/*
 data/processed/*
 !data/processed/.gitkeep
 .DS_Store
-
-.DS_Store
 _old_nested_backup/
 data/
 staging/
