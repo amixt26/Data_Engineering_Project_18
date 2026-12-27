@@ -83,7 +83,6 @@ bash 07_audit_completeness.sh
 
 ## Execution & Verification
 
-- **Pipeline Ingestion & Deduplication:** Running `python 04_pipeline.py` checks `robots.txt`, writes date-partitioned raw snapshots (`source=.../dt=.../snapshot=...`) to HDFS, computes SHA-256 payload hashes, and upserts records into MySQL (`project18_bio`) across `media_assets`, `web_page_routes`, `acoustic_stations`, `species_detections`, and `protected_areas` while skipping duplicate payloads on repeat runs.
-- **HDFS Fault Tolerance:** Stopping a DataNode container (such as `de4-dn1`) during active writes confirms automatic `3x` block replication recovery across the remaining DataNodes (`de4-dn2`–`de4-dn4`).
-- **Analytics & Completeness:** Running `bash 06_run_queries.sh` executes the analytical SQL suite from `05_queries.sql` (exporting results to `db_exports_csv/`), and `bash 07_audit_completeness.sh` verifies row counts and field completeness across tables.
->>>>>>> 437415a (Update setup files and add query output check)
+- **Pipeline Ingestion & Deduplication:** Running `python 04_pipeline.py` checks `robots.txt` compliance, archives raw snapshots to HDFS, and upserts normalized records into MySQL (`project18_bio`).
+- **HDFS Fault Tolerance:** Stopping a DataNode container (such as `de4-dn1`) during operations verifies 3x block replication and cluster availability.
+- **Analytics & Completeness:** Running `bash 06_run_queries.sh` executes the analytical SQL suite, and `bash 07_audit_completeness.sh` verifies row counts across tables.
