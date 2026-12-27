@@ -79,8 +79,7 @@ python check_robots.py
 python 04_pipeline.py
 bash 06_run_queries.sh
 bash 07_audit_completeness.sh
-=======
-├── 05_
+```
 
 ## Execution & Verification
 
